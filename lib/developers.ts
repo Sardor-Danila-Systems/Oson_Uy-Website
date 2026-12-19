@@ -35,7 +35,7 @@ export type PublicDeveloper = {
 
 export async function fetchDeveloperList(): Promise<PublicDeveloperListItem[]> {
   try {
-    const res = await fetch(`${API}/developers/public`, { next: { revalidate: 600 } });
+    const res = await fetch(`${API}/developers/public`, { next: { revalidate: 21600 } });
     if (!res.ok) return [];
     return (await res.json()) as PublicDeveloperListItem[];
   } catch {
@@ -45,7 +45,7 @@ export async function fetchDeveloperList(): Promise<PublicDeveloperListItem[]> {
 
 export async function fetchDeveloper(id: number): Promise<PublicDeveloper | null> {
   try {
-    const res = await fetch(`${API}/developers/public/${id}`, { next: { revalidate: 600 } });
+    const res = await fetch(`${API}/developers/public/${id}`, { next: { revalidate: 21600 } });
     if (!res.ok) return null;
     const d = await res.json();
     return d && d.id ? (d as PublicDeveloper) : null;

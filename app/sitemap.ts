@@ -55,7 +55,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   try {
     const res = await fetch(`${apiUrl}/projects`, {
-      next: { revalidate: 600 },
+      next: { revalidate: 21600 },
     });
     if (res.ok) {
       const projects = (await res.json()) as ApiProject[];

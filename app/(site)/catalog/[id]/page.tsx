@@ -24,7 +24,7 @@ export async function generateMetadata({
 
   try {
     const res = await fetch(`${apiUrl}/projects/${id}/full`, {
-      next: { revalidate: 300 },
+      next: { revalidate: 21600 },
     });
     if (res.ok) {
       const p = await res.json();
