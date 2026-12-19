@@ -85,9 +85,9 @@ export default async function CatalogPage({ searchParams }: CatalogPageProps) {
 
   let projectsData = [];
   try {
-    // Каталог меняется редко: кэшируем на 10 минут, как на /novostroyki, чтобы
+    // Каталог меняется редко: кэшируем на 6 часов, как на /novostroyki, чтобы
     // каждый заход (и боты по sitemap) не будил API и базу.
-    const res = await fetch(`${apiUrl}/projects`, { next: { revalidate: 600 } });
+    const res = await fetch(`${apiUrl}/projects`, { next: { revalidate: 21600 } });
     if (res.ok) {
       projectsData = await res.json();
     }

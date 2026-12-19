@@ -13,7 +13,7 @@ import {
 } from "@/lib/developers";
 import { developerSlug, idFromSlug } from "@/lib/slug";
 
-export const revalidate = 600;
+export const revalidate = 21600;
 export const dynamicParams = true;
 
 type PageProps = { params: Promise<{ slug: string }> };

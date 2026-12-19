@@ -7,7 +7,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { breadcrumbSchema, collectionPageSchema, graph } from "@/lib/seo/schema";
 import { fetchDeveloperList, devHref } from "@/lib/developers";
 
-export const revalidate = 600;
+export const revalidate = 21600;
 
 const T = {
   ru: { title: "Застройщики Узбекистана", subtitle: "Проверенные застройщики новостроек: проекты, репутация и контакты в одном месте.", home: "Главная", devs: "Застройщики", projects: "проектов" },

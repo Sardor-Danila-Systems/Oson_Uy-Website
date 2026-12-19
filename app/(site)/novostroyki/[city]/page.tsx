@@ -21,7 +21,7 @@ import {
 } from "@/content/cities";
 import { RevealSection, Reveal, RevealItem } from "@/components/motion/Reveal";
 
-export const revalidate = 600;
+export const revalidate = 21600;
 
 type PageProps = { params: Promise<{ city: string }> };
 
@@ -42,7 +42,7 @@ type ApiProject = {
 async function fetchCityProjects(match: string): Promise<ApiProject[]> {
   const apiUrl = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3002";
   try {
-    const res = await fetch(`${apiUrl}/projects`, { next: { revalidate: 600 } });
+    const res = await fetch(`${apiUrl}/projects`, { next: { revalidate: 21600 } });
     if (!res.ok) return [];
     const all = (await res.json()) as ApiProject[];
     const m = match.toLowerCase();

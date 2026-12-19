@@ -23,7 +23,7 @@ export async function fetchProjectJsonLd(id: string): Promise<object | null> {
 
   try {
     const res = await fetch(`${apiUrl}/projects/${id}/full`, {
-      next: { revalidate: 300 },
+      next: { revalidate: 21600 },
     });
     if (!res.ok) return null;
     const p = await res.json();
